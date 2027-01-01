@@ -1,99 +1,66 @@
-# Automatic-Railway-Gate-Control-System
-An Arduino-based IoT project that automatically opens and closes railway gates using ultrasonic train detection and servo motor control, reducing human intervention and improving safety at railway crossings.
+# Automatic Railway Gate Control System
 
----
+An Arduino model of a railway gate that moves by itself when something comes close to the sensor.
 
-## 📌 Problem Statement
+![Arduino](https://img.shields.io/badge/Arduino-00878F?style=flat&logo=arduino&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat&logo=cplusplus&logoColor=white)
 
-Manual railway gate operation can cause accidents due to human delay or error.  
-This project automates gate control to improve safety at unmanned railway crossings.
+This is a hardware project, so there is no website to open. You can build it with real parts or try it in [Tinkercad Circuits](https://www.tinkercad.com/circuits).
 
----
+## How it works
 
-## 🛠️ Tech Stack
-
-**Hardware**
-- Arduino UNO / Nano
-- Ultrasonic Sensor (HC-SR04)
-- Servo Motor
-- Breadboard & Jumper Wires
-
-**Software**
-- C++ (Arduino)
-- Arduino IDE
-
-**Simulation**
-- Tinkercad Circuits
-
----
-
-## ⚙️ Working Principle
-
-1. Ultrasonic sensor detects an approaching train
-2. Distance is calculated in real time
-3. If distance is below a threshold:
-   - Gate closes using servo motor
-4. After train passes:
-   - Gate opens automatically
-
----
-
-## 🧠 Core Logic
-
-```cpp
-if (distance < 20) {
-  servo.write(90);   // Close gate
-} else {
-  servo.write(0);    // Open gate
-}
+```mermaid
+flowchart LR
+    S["Ultrasonic sensor<br/>measures distance"] --> A{"Closer than<br/>20 cm?"}
+    A -- "yes" --> C["Servo to 90°<br/>gate closes"]
+    A -- "no" --> O["Servo to 0°<br/>gate opens"]
+    C --> S
+    O --> S
 ```
 
----
+The Arduino repeats this several times a second and prints each distance to the Serial Monitor.
 
-## 🖼️ Circuit Diagram
+## Parts
 
-![Circuit Diagram](circuit.jpeg)
+- Arduino Uno or Nano
+- HC-SR04 ultrasonic sensor
+- Servo motor
+- Breadboard and jumper wires
 
----
+## Wiring
 
-## ✨ Features
+These are the pins used in `railway.ino`:
 
-- Automatic train detection
-- Real-time distance calculation
-- Servo-based gate automation
-- Low-cost embedded solution
-- Suitable for rural and unmanned crossings
+| Part | Pin | Arduino |
+| --- | --- | --- |
+| HC-SR04 | TRIG | 2 |
+| HC-SR04 | ECHO | 3 |
+| HC-SR04 | VCC, GND | 5V, GND |
+| Servo | Signal | 9 |
+| Servo | Power, ground | 5V, GND |
 
----
+![Circuit made in Tinkercad, with an Arduino Uno, an ultrasonic sensor and two servo motors](circuit.jpeg)
 
-## ⚠️ Limitations
+**The picture shows a different version,** with two servos and the sensor on other pins. Follow the table for the code in this repository, or change the pin numbers at the top of `railway.ino`.
 
-- Single ultrasonic sensor
-- No power backup
-- No internet connectivity
+## Run it
 
----
+1. Open `railway.ino` in the [Arduino IDE](https://www.arduino.cc/en/software).
+2. Wire the parts as shown in the table and connect the board by USB.
+3. Choose your board and port under **Tools**, then click **Upload**.
+4. Open the Serial Monitor at 9600 baud.
+5. Move a toy train or your hand to within 20 cm of the sensor. The servo should turn.
 
-## 🔮 Future Scope
+To change the distance, edit `if (distance < 20)`.
 
-- Dual-sensor detection
-- IoT integration (ESP8266 / ESP32)
-- GSM alerts
-- Solar or battery backup
-- Signal lights and warning systems
+## Current limits
 
----
+It is a tabletop model with one sensor. It cannot tell a train from any other object, and it has no backup power or warning signal, so it is not suitable for a real crossing.
 
-## ▶️ How to Run
+## Ideas for later
 
-1. Open Arduino IDE
-2. Connect Arduino board
-3. Upload the `.ino` file
-4. Power the circuit
-5. Test using a toy train or object
+A second sensor to confirm the train has passed, warning lights and a buzzer, and alerts through an ESP32.
 
----
+## Author
 
-## 📄 License
-
-This project is open for educational and learning purposes
+Built by [Vaishnavi Killamsetty](https://github.com/Vaishnavikillamsetty). Free for educational use.
